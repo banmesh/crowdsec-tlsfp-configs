@@ -1,0 +1,12 @@
+# /etc/crowdsec/scenarios/tlsfp-socks5-probe.yaml
+type: leaky
+name: custom/tlsfp-socks5-probe
+description: "Ban sources probing for open SOCKS5 proxies"
+filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'short' && evt.Meta.first_byte == '05'"
+groupby: "evt.Meta.source_ip"
+capacity: 2
+leakspeed: "10s"
+blackhole: 24h
+labels:
+  service: tlsfp
+  remediation: true

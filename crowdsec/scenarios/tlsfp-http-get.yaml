@@ -1,0 +1,13 @@
+# /etc/crowdsec/scenarios/tlsfp-http-get.yaml
+# Plaintext HTTP GET to port 443: Vite scanner, NMS probe, Tomcat Manager, generic HTTP probes
+type: leaky
+name: custom/tlsfp-http-get
+description: "Ban sources sending plaintext HTTP GET probes to a TLS port"
+filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.first_text startsWith 'GET /'"
+groupby: "evt.Meta.source_ip"
+capacity: 1
+leakspeed: "10s"
+blackhole: 5m
+labels:
+  service: tlsfp
+  remediation: true

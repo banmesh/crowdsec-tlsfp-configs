@@ -1,0 +1,5 @@
+# /etc/crowdsec/acquis.d/tlsfp.yaml
+filenames:
+  - /var/log/tlsfp/tlsfp.log
+labels:
+  type: tlsfp

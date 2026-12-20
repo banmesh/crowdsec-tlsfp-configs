@@ -1,0 +1,12 @@
+# /etc/crowdsec/scenarios/tlsfp-clienthello-flood.yaml
+type: leaky
+name: custom/tlsfp-clienthello-flood
+description: "Ban sources sending many different ClientHellos"
+filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'clienthello'"
+groupby: "evt.Meta.source_ip"
+capacity: 5
+leakspeed: "10s"
+blackhole: 5m
+labels:
+  service: tlsfp
+  remediation: true

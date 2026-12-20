@@ -1,0 +1,13 @@
+# /etc/crowdsec/scenarios/tlsfp-tomcat-manager.yaml
+# Tomcat Manager admin interface probe: GET /manager/... to port 443
+type: leaky
+name: custom/tlsfp-tomcat-manager
+description: "Ban sources probing for exposed Tomcat Manager on a TLS port"
+filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.first_text startsWith 'GET /manager'"
+groupby: "evt.Meta.source_ip"
+capacity: 1
+leakspeed: "10s"
+blackhole: 5m
+labels:
+  service: tlsfp
+  remediation: true

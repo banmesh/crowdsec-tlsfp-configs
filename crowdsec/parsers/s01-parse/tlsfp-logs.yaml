@@ -1,0 +1,34 @@
+# /etc/crowdsec/parsers/s01-parse/tlsfp-logs.yaml
+name: local/tlsfp-logs
+description: Parse tlsfp TLS fingerprint events
+filter: "evt.Line.Labels.type == 'tlsfp' && JsonExtract(evt.Line.Raw, 'src_ip') != ''"
+onsuccess: next_stage
+statics:
+  - meta: json_parsed
+    expression: "UnmarshalJSON(evt.Line.Raw, evt.Unmarshaled, 'message')"
+  - target: evt.StrTime
+    expression: "evt.Unmarshaled.message.ts"
+  - meta: log_type
+    value: tlsfp
+  - meta: service
+    value: tls
+  - meta: source_ip
+    expression: "evt.Unmarshaled.message.src_ip"
+  - meta: tlsfp_event
+    expression: "evt.Unmarshaled.message.event"
+  - meta: first_text
+    expression: "evt.Unmarshaled.message.first_text"
+  - meta: first_byte
+    expression: "evt.Unmarshaled.message.first_bytes[:2]"
+  - meta: ja4
+    expression: "evt.Unmarshaled.message.ja4"
+  - meta: ja3
+    expression: "evt.Unmarshaled.message.ja3"
+  - meta: ja4h
+    expression: "evt.Unmarshaled.message.ja4h"
+  - meta: method
+    expression: "evt.Unmarshaled.message.method"
+  - meta: user_agent
+    expression: "evt.Unmarshaled.message.user_agent"
+  - meta: sni
+    expression: "evt.Unmarshaled.message.sni"

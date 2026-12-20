@@ -1,0 +1,7 @@
+# /etc/crowdsec/parsers/s02-enrich/tlsfp-whitelist.yaml
+name: custom/tlsfp-whitelist
+description: "Whitelist trusted SNIs and IPs for tlsfp events"
+whitelist:
+  reason: "outbound API calls and trusted vhosts"
+  expression:
+    - evt.Meta.log_type == 'tlsfp' && evt.Meta.sni in ['version.crowdsec.net', 'api.crowdsec.net', 'hub-data.crowdsec.net', 'update.traefik.io', 'api.github.com', 'auth.docker.io', 'registry-1.docker.io']

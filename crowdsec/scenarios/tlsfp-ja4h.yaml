@@ -1,0 +1,12 @@
+# /etc/crowdsec/scenarios/tlsfp-ja4h.yaml
+type: leaky
+name: custom/tlsfp-ja4h
+description: "Ban HTTP clients by JA4H fingerprint"
+filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.ja4h == '<observed-ja4h>'"
+groupby: "evt.Meta.source_ip"
+capacity: 1
+leakspeed: "10s"
+blackhole: 24h
+labels:
+  service: tlsfp
+  remediation: true

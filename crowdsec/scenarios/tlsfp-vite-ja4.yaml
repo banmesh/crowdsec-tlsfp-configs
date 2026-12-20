@@ -1,0 +1,12 @@
+# /etc/crowdsec/scenarios/tlsfp-vite-ja4.yaml
+type: leaky
+name: custom/tlsfp-vite-ja4
+description: "Ban the Vite scanner's TLS fingerprint"
+filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'clienthello' && (evt.Meta.ja4 == 't13d1812h1_85036bcba153_b26ce05bbdd6' || evt.Meta.ja4 == 't13d101000_61a7ad8aa9b6_3ea2f44fd1af')"
+groupby: "evt.Meta.source_ip"
+capacity: 2
+leakspeed: "1m"
+blackhole: 5m
+labels:
+  service: tlsfp
+  remediation: true

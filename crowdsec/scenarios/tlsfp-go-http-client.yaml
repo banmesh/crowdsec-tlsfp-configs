@@ -1,0 +1,12 @@
+# /etc/crowdsec/scenarios/tlsfp-go-http-client.yaml
+type: leaky
+name: custom/tlsfp-go-http-client
+description: "Ban Go HTTP clients probing plaintext HTTP to a TLS port"
+filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.user_agent == 'Go-http-client/1.1' && evt.Meta.ja4h != ''"
+groupby: "evt.Meta.source_ip"
+capacity: 2
+leakspeed: "10s"
+blackhole: 24h
+labels:
+  service: tlsfp
+  remediation: true
