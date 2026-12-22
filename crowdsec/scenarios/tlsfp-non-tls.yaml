@@ -1,6 +1,6 @@
 # /etc/crowdsec/scenarios/tlsfp-non-tls.yaml
 type: leaky
-name: custom/tlsfp-non-tls
+name: banmesh/tlsfp-non-tls
 description: "Ban sources sending non-TLS data to port 443"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls'"
 groupby: "evt.Meta.source_ip"

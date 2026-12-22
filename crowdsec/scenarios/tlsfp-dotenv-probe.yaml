@@ -1,6 +1,6 @@
 # /etc/crowdsec/scenarios/tlsfp-dotenv-probe.yaml
 type: leaky
-name: custom/tlsfp-dotenv-probe
+name: banmesh/tlsfp-dotenv-probe
 description: "Ban sources probing for exposed .env files"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.first_text startsWith 'GET /.env'"
 groupby: "evt.Meta.source_ip"

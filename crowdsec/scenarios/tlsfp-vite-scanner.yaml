@@ -1,7 +1,7 @@
 # /etc/crowdsec/scenarios/tlsfp-vite-scanner.yaml
 # Vite dev-server scanner: GET /@vite/client, /@id/__vite- to port 443
 type: leaky
-name: custom/tlsfp-vite-scanner
+name: banmesh/tlsfp-vite-scanner
 description: "Ban sources probing for exposed Vite dev servers on a TLS port"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && (evt.Meta.first_text startsWith 'GET /@vite/' || evt.Meta.first_text startsWith 'GET /@id/__vite-')"
 groupby: "evt.Meta.source_ip"

@@ -1,7 +1,7 @@
 # /etc/crowdsec/scenarios/tlsfp-admin-probe.yaml
 # Admin panel probe: wp-admin, phpmyadmin, admin, administrator
 type: leaky
-name: custom/tlsfp-admin-probe
+name: banmesh/tlsfp-admin-probe
 description: "Ban sources probing for exposed admin panels"
 filter: >-
   evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.first_text matches '^GET /(wp-admin|wp-login|phpmyadmin|pma|admin|administrator|manager)'

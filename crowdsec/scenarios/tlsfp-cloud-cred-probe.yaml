@@ -1,7 +1,7 @@
 # /etc/crowdsec/scenarios/tlsfp-cloud-cred-probe.yaml
 # Cloud credential probe: .aws/credentials, .docker/config.json, .kube/config
 type: leaky
-name: custom/tlsfp-cloud-cred-probe
+name: banmesh/tlsfp-cloud-cred-probe
 description: "Ban sources probing for exposed cloud credentials"
 filter: >-
   evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.first_text matches '^GET /\\.(aws|docker|kube)/'

@@ -1,6 +1,6 @@
 # /etc/crowdsec/scenarios/tlsfp-ja4h-vite.yaml — or add to tlsfp-ja4h.yaml
 type: leaky
-name: custom/tlsfp-ja4h-vite
+name: banmesh/tlsfp-ja4h-vite
 description: "Ban the Vite scanner's HTTP tool (JA4H fingerprint)"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.ja4h == 'ge11nn050000_2d30dc89d981_000000000000_000000000000'"
 groupby: "evt.Meta.source_ip"

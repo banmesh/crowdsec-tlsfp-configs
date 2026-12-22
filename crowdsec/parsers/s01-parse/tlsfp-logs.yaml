@@ -19,7 +19,7 @@ statics:
   - meta: first_text
     expression: "evt.Unmarshaled.message.first_text"
   - meta: first_byte
-    expression: "evt.Unmarshaled.message.first_bytes[:2]"
+    expression: "evt.Unmarshaled.message.first_bytes != nil ? evt.Unmarshaled.message.first_bytes[:2] : ''"
   - meta: ja4
     expression: "evt.Unmarshaled.message.ja4"
   - meta: ja3

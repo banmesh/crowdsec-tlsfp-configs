@@ -1,7 +1,7 @@
 # /etc/crowdsec/scenarios/tlsfp-parse-error.yaml
 # Malformed ClientHello: fuzzer or broken scanner
 type: leaky
-name: custom/tlsfp-parse-error
+name: banmesh/tlsfp-parse-error
 description: "Ban sources sending malformed TLS ClientHello"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'parse_error'"
 groupby: "evt.Meta.source_ip"

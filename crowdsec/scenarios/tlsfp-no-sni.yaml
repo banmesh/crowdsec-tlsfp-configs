@@ -1,7 +1,7 @@
 # /etc/crowdsec/scenarios/tlsfp-no-sni.yaml
 # ClientHello with no SNI: typical of scripted scanners (browsers always send SNI)
 type: leaky
-name: custom/tlsfp-no-sni
+name: banmesh/tlsfp-no-sni
 description: "Ban sources sending ClientHello without SNI to a vhost server"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'clienthello' && (evt.Unmarshaled.message.sni == '' || evt.Unmarshaled.message.sni == nil)"
 groupby: "evt.Meta.source_ip"

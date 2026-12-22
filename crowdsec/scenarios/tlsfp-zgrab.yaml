@@ -1,6 +1,6 @@
 # /etc/crowdsec/scenarios/tlsfp-zgrab.yaml
 type: leaky
-name: custom/tlsfp-zgrab
+name: banmesh/tlsfp-zgrab
 description: "Ban zgrab scanner (HTTP User-Agent)"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.user_agent contains 'zgrab/'"
 groupby: "evt.Meta.source_ip"

@@ -1,6 +1,6 @@
 # /etc/crowdsec/scenarios/tlsfp-vcs-probe.yaml
 type: leaky
-name: custom/tlsfp-vcs-probe
+name: banmesh/tlsfp-vcs-probe
 description: "Ban sources probing for exposed VCS metadata (.git/.svn/.hg)"
 filter: >-
   evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && evt.Meta.first_text matches '^GET /\\.(git|svn|hg)/'

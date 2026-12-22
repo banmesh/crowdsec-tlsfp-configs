@@ -1,7 +1,7 @@
 # /etc/crowdsec/scenarios/tlsfp-proxy-scanner.yaml
 # HTTP proxy scanner: CONNECT, GET http://..., POST http://... to port 443
 type: leaky
-name: custom/tlsfp-proxy-scanner
+name: banmesh/tlsfp-proxy-scanner
 description: "Ban sources probing for open HTTP proxies on a TLS port"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && (evt.Meta.first_text startsWith 'CONNECT ' || evt.Meta.first_text startsWith 'GET http' || evt.Meta.first_text startsWith 'POST http')"
 groupby: "evt.Meta.source_ip"

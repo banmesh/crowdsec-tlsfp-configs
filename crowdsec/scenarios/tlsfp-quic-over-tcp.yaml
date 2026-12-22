@@ -1,7 +1,7 @@
 # /etc/crowdsec/scenarios/tlsfp-quic-over-tcp.yaml
 # QUIC Initial packet sent over TCP to port 443 (no legitimate client does this)
 type: leaky
-name: custom/tlsfp-quic-over-tcp
+name: banmesh/tlsfp-quic-over-tcp
 description: "Ban sources sending QUIC Initial packets over TCP to a TLS port"
 filter: "evt.Meta.log_type == 'tlsfp' && evt.Meta.tlsfp_event == 'non_tls' && (evt.Meta.first_byte == '80' || evt.Meta.first_byte == 'c0' || evt.Meta.first_byte == 'e0')"
 groupby: "evt.Meta.source_ip"
